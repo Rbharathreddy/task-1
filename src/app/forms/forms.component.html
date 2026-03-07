@@ -1,0 +1,29 @@
+<h2>User CRUD with Reactive Forms</h2>
+
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+
+  <input type="text" formControlName="name" placeholder="Enter name">
+  <br><br>
+
+  <input type="email" formControlName="email" placeholder="Enter email">
+  <br><br>
+
+  <button type="submit">
+    {{ editIndex === null ? 'Add User' : 'Update User' }}
+  </button>
+
+</form>
+
+<hr>
+
+<h3>User List</h3>
+
+<ul>
+  <li *ngFor="let user1 of users; let i = index">
+    {{ user1.name }} - {{ user1.email }}
+    <button type="button" (click)="onEdit(i)">Edit</button>
+    <button type="button" (click)="onDelete(i)">Delete</button>
+  </li>
+</ul>
+
+<button (click)="notifyParent()">Notify Parent</button>

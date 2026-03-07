@@ -1,0 +1,112 @@
+<div class="page-wrapper">
+
+  <div class="card">
+
+    <!-- HEADER -->
+    <div class="card-header">
+      TIS Report - Referral Department Comments
+    </div>
+
+    <!-- INNER REPLY BOX -->
+    <div class="reply-box">
+
+      <div class="reply-top">
+
+        <div class="reply-left">
+          <span class="star">★</span>
+          <div>
+            <div class="reply-title">Reply From: teslea</div>
+            <div class="reply-sub">
+              (LiaisonEngineer - Traffic Department - Sent back to <br>Consultant)
+            </div>
+          </div>
+        </div>
+
+        <div class="reply-date">19/02/2026</div>
+
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="comment-row">
+        <span class="comment-label">Comments:</span>
+        roads docs required asked from roads dept
+        <div class="divider">
+          <span class="reply-icon">✎ Reply</span>
+        </div>
+
+      </div>
+
+
+ <textarea 
+  class="reply-textarea"
+  [(ngModel)]="commentText">
+</textarea>
+
+
+
+      <!-- FORM -->
+      <div class="form-section">
+
+        <!-- CATEGORY -->
+        <label>Category</label>
+        <div class="dropdown">
+          <div class="dropdown-header" (click)="toggleCategory()">
+            {{ selectedCategory }}
+            <span>▾</span>
+          </div>
+
+          <div class="dropdown-list" *ngIf="isCategoryOpen">
+            <div class="dropdown-item" *ngFor="let item of categories" (click)="selectCategory(item)">
+              {{ item }}
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB CATEGORY -->
+        <label>Sub-Category</label>
+        <div class="dropdown">
+          <div class="dropdown-header" (click)="toggleSubCategory()">
+            {{ selectedSubCategory }}
+            <span>▾</span>
+          </div>
+
+          <div class="dropdown-list" *ngIf="isSubCategoryOpen">
+            <div class="dropdown-item" *ngFor="let item of subCategories" (click)="selectSubCategory(item)">
+              {{ item }}
+            </div>
+          </div>
+        </div>
+
+        <!-- FILE -->
+        <!-- <div class="file-upload">
+        <button class="file-btn">Choose File</button>
+        <span>No File Chosen</span>
+      </div> -->
+
+        <div class="file-upload">
+
+          <input type="file" #fileInput hidden (change)="onFileSelected($event)">
+
+          <button class="file-btn" (click)="fileInput.click()">
+            Choose File
+          </button>
+
+          <span>{{ selectedFileName || 'No File Chosen' }}</span>
+
+        </div>
+
+        <!-- BUTTONS -->
+        <!-- BUTTONS -->
+        <div class="button-row">
+          <button class="cancel-btn" (click)="cancel()">Cancel</button>
+          <button class="submit-btn" (click)="submit()">Submit</button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,96 @@
+<div class="page">
+  <div class="glass-card">
+    <h2>Student Registration</h2>
+
+    <form [formGroup]="studentForm" (ngSubmit)="submit()">
+
+      <!-- Full Name -->
+      <div class="field">
+        <i class="icon">👤</i>
+        <input type="text" formControlName="name" placeholder="Full Name" />
+        <small *ngIf="studentForm.get('name')?.touched && studentForm.get('name')?.invalid">
+          Name is required
+        </small>
+      </div>
+
+      <!-- Email -->
+      <div class="field">
+        <i class="icon">📧</i>
+        <input type="email" formControlName="email" placeholder="Email Address" />
+        <small *ngIf="studentForm.get('email')?.touched && studentForm.get('email')?.invalid">
+          Enter a valid email
+        </small>
+      </div>
+
+      <!-- Phone + DOB -->
+      <div class="row">
+        <div class="field">
+          <i class="icon">📞</i>
+          <input type="text" formControlName="phone" placeholder="Phone" />
+          <small *ngIf="studentForm.get('phone')?.touched && studentForm.get('phone')?.invalid">
+            Phone is required
+          </small>
+        </div>
+
+        <div class="field">
+          <i class="icon">📅</i>
+          <input type="date" />
+        </div>
+      </div>
+
+      <!-- Course -->
+      <div class="field">
+        <i class="icon">🎓</i>
+        <select>
+          <option value="">Select Course</option>
+          <option>B.Tech</option>
+          <option>B.Sc</option>
+          <option>B.Com</option>
+          <option>MCA</option>
+          <option>MBA</option>
+        </select>
+      </div>
+
+      <!-- City -->
+      <div class="field">
+        <i class="icon">🏙️</i>
+        <input type="text" placeholder="City" />
+      </div>
+
+      <button type="submit" [disabled]="studentForm.invalid">
+        {{ isEditMode ? 'Update Student' : 'Register Now' }}
+      </button>
+    </form>
+
+    <div class="footer">© 2026 Student Portal</div>
+  </div>
+
+  <!-- ===== Student List Table ===== -->
+  <div class="glass-table" *ngIf="students.length > 0">
+    <h3>Student List</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of students; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ s.name }}</td>
+          <td>{{ s.email }}</td>
+          <td>{{ s.phone }}</td>
+          <td>
+            <button class="edit-btn" (click)="edit(s)">✏️</button>
+            <button class="delete-btn" (click)="delete(s.id)">🗑️</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<p>table-forms works!</p>
+
+
+<h2>Table Forms Components</h2>
+
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+  <input type="text"  formControlName="name" placeholder="Name" />
+  <input  type="email" formControlName="email" placeholder="Email" />
+  <button type="submit">
+    {{ editMode ? 'Update' : 'Add' }} User
+  </button>
+</form>
+
+
+<h2>User List</h2>
+
+<table border="1">
+  <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Actions</th>
+  </tr>
+
+  <tr *ngFor="let user of users; trackBy: trackById">
+    <td>{{ user.name }}</td>
+    <td>{{ user.email }}</td>
+    <td>
+      <button (click)="editUser(user)">Edit</button>
+      <button (click)="deleteUser(user.id!)">Delete</button>
+    </td>
+  </tr>
+</table>

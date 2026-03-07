@@ -1,0 +1,41 @@
+<div class="container">
+
+  <h2>User Form</h2>
+
+  <form [formGroup]="userForm" (ngSubmit)="submit()" class="form-card">
+
+    <input type="text" formControlName="name" placeholder="Name">
+    <input type="email" formControlName="email" placeholder="Email">
+    <input type="text" formControlName="phone" placeholder="Phone">
+
+    <button type="submit">
+      {{ editId ? 'Update' : 'Save' }}
+    </button>
+
+  </form>
+
+  <h2>User List</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.phone }}</td>
+        <td>
+          <button class="edit-btn" (click)="editUser(user)">Edit</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
